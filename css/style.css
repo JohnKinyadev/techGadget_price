@@ -1,0 +1,109 @@
+/* Global: use universal selector for box-sizing */
+* {
+  box-sizing: border-box;
+}
+
+/* Root typography baseline */
+html {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  line-height: 1.4;
+}
+
+/* Main container: max-width in rem for accessibility */
+.container {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1.25em; /* em so it scales with font-size */
+}
+
+/* Optional hero (uses vh for height requirement) */
+.hero {
+  height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Grid layout: use % for column widths */
+.grid {
+  display: flex;
+  gap: 2%;
+  flex-wrap: wrap;
+  margin: 1em 0;
+}
+.grid > article {
+  width: 49%; /* % used for column widths */
+  background: #fff;
+  border: 1px solid #e6e6e6;
+  border-radius: 0.25em;
+  padding: 1em; /* em for internal spacing */
+  margin-bottom: 1em;
+}
+
+/* The "Premium" Tag: target only the first article */
+.grid > article:first-of-type {
+  border: 2px solid gold;
+  box-shadow: 0 0 0.5em rgba(218,165,32,0.12);
+}
+
+/* Direct Price Label: style only span that is a direct child of .price-tag */
+.price-tag > span {
+  font-weight: 700;
+  color: #222;
+  background: #f5f5f5;
+  padding: 0.15em 0.4em; /* em units */
+  border-radius: 0.15em;
+}
+
+/* Adjacent Discount Notice: style a paragraph that follows a heading only when adjacent */
+h2 + p,
+h3 + p {
+  color: #c0392b;
+  font-weight: 600;
+  margin-top: 0.5em;
+}
+
+/* Hover State: button background change */
+button {
+  background: #007acc;
+  color: #fff;
+  border: none;
+  padding: 0.6em 1em; /* em units */
+  border-radius: 0.25em;
+  cursor: pointer;
+  transition: background 160ms ease;
+}
+button:hover {
+  background: #005ea3;
+}
+
+/* Nested Links: descendant combinator to style all links inside footer */
+footer a {
+  color: #007acc;
+  text-decoration: none;
+}
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* Feature list: highlight every even row using :nth-child(even) */
+.features {
+  list-style: none;
+  padding: 0;
+  margin: 1em 0;
+  border-radius: 0.25em;
+  overflow: hidden;
+}
+.features li {
+  padding: 0.8em 1em; /* em units */
+}
+.features li:nth-child(even) {
+  background: #f8f9fb;
+}
+
+/* Small responsive tweak: stack on narrow screens */
+@media (max-width: 48rem) {
+  .grid > article {
+    width: 100%;
+  }
+}
